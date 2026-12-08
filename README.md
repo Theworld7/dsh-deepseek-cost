@@ -28,10 +28,16 @@ DeepSeek Harness plugin that shows the estimated DeepSeek token charge for each 
 ### 方式一：在「发现」页添加索引源（推荐）
 
 1. 打开 DSH 的 **插件 → 发现**。
-2. 点 **添加索引源**，填入：
+2. 点 **添加索引源**，填入下面任一地址：
 
    ```text
    https://raw.githubusercontent.com/Theworld7/dsh-deepseek-cost/main/index.json
+   ```
+
+   访问 `raw.githubusercontent.com` 受限时用 jsDelivr 镜像：
+
+   ```text
+   https://cdn.jsdelivr.net/gh/Theworld7/dsh-deepseek-cost@main/index.json
    ```
 
 3. 搜索 `dsh-deepseek-cost` 或「回答折算金额」，安装并刷新页面。
