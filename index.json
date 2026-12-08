@@ -37,12 +37,12 @@
       },
       "versions": [
         {
-          "version": "1.0.0",
-          "publishTimestamp": 1796715737,
+          "version": "1.0.1",
+          "publishTimestamp": 1796718411,
           "source": {
             "type": "git",
             "url": "https://github.com/Theworld7/dsh-deepseek-cost",
-            "commit": "0f3313026aa18188889e70fcb7d4dc4fe99328e0"
+            "commit": "59e99df32a124967ab4e04bcdf8d06c9a67beac2"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0"
