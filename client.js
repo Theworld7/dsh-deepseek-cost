@@ -22,14 +22,14 @@ window.__ModuleLoader__.load({
     const MESSAGES = {
       en: {
         'cost.label': 'this turn',
-        'cost.title': '{hint}: {amount} | {model} · {tier}\nCache read {hit} tok, uncached input {uncached} tok, cache write {write} tok, output {output} tok\nPriced from the DeepSeek per-1M-token rates.',
+        'cost.title': '{hint}: {amount} | {model} · {tier}\nCache read {hit} tok, uncached input {uncached} tok, cache write {write} tok, output {output} tok\nPriced from the DeepSeek per-1M-token rates, rounded to the nearest cent.',
         'cost.hint': 'Estimated token charge for this turn',
         'tier.peak': 'peak rate, holidays not excluded',
         'tier.offPeak': 'off-peak rate',
       },
       zh: {
         'cost.label': '本轮',
-        'cost.title': '{hint}：{amount}｜{model} · {tier}\n缓存读取 {hit} tok、未缓存输入 {uncached} tok、缓存写入 {write} tok、输出 {output} tok\n按 DeepSeek 每百万 tokens 价目折算。',
+        'cost.title': '{hint}：{amount}｜{model} · {tier}\n缓存读取 {hit} tok、未缓存输入 {uncached} tok、缓存写入 {write} tok、输出 {output} tok\n按 DeepSeek 每百万 tokens 价目折算，四舍五入到分。',
         'cost.hint': '本轮 token 折算金额（估算，不含搜索、文件解析等按次费用）',
         'tier.peak': '高峰价（未扣节假日）',
         'tier.offPeak': '空闲价',
@@ -125,19 +125,11 @@ window.__ModuleLoader__.load({
 
     /**
      * @param {number} amount - CNY.
-     * @returns {string} display text: `≈¥` estimate, a `<` bound below one hundredth of a yuan, or `¥0`.
+     * @returns {string} estimate rounded to the cent; anything below one cent reads `≈¥0.00`.
      */
     function formatYuan(amount) {
-      if (!(amount > 0)) return '¥0'
-      if (amount < 0.0001) return '<¥0.0001'
-      if (amount < 1) {
-        // Four decimals keep small charges readable; trailing zeros beyond two
-        // decimals are dropped so a half-yuan reads as ¥0.50, not ¥0.5000.
-        const fixed = amount.toFixed(4).replace(/0+$/, '')
-        return `≈¥${fixed.length - fixed.indexOf('.') >= 3 ? fixed : fixed.padEnd(fixed.indexOf('.') + 3, '0')}`
-      }
-      if (amount < 100) return `≈¥${amount.toFixed(2)}`
-      return `≈¥${Math.round(amount).toLocaleString('en-US')}`
+      if (!(amount > 0)) return '≈¥0.00'
+      return `≈¥${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
     }
 
     /** @param {number} count - tokens. @returns {string} grouped digits. */

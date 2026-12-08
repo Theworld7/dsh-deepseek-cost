@@ -107,14 +107,18 @@ test('mixed names from one price group still produce an estimate', () => {
   assert.ok(model.estimateCost(usage({ outputTokens: 1_000_000 }, routes), BEIJING(8, 20)) !== undefined)
 })
 
-test('yuan formatting stays compact', () => {
-  assert.equal(model.formatYuan(0), '¥0')
-  assert.equal(model.formatYuan(0.00005), '<¥0.0001')
-  assert.equal(model.formatYuan(0.01234), '≈¥0.0123')
+test('yuan amounts are rounded to the cent', () => {
+  assert.equal(model.formatYuan(0), '≈¥0.00')
+  assert.equal(model.formatYuan(0.00005), '≈¥0.00')
+  assert.equal(model.formatYuan(0.004), '≈¥0.00')
+  assert.equal(model.formatYuan(0.01234), '≈¥0.01')
+  assert.equal(model.formatYuan(0.014), '≈¥0.01')
+  assert.equal(model.formatYuan(0.016), '≈¥0.02')
   assert.equal(model.formatYuan(0.5), '≈¥0.50')
   assert.equal(model.formatYuan(0.01), '≈¥0.01')
   assert.equal(model.formatYuan(12.346), '≈¥12.35')
-  assert.equal(model.formatYuan(1234.5), '≈¥1,235')
+  assert.equal(model.formatYuan(1234.5), '≈¥1,234.50')
+  assert.equal(model.formatYuan(Number.NaN), '≈¥0.00')
 })
 
 test('token counts are grouped for the hover detail', () => {

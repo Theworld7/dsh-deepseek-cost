@@ -1,6 +1,6 @@
 {
   "name": "dsh-deepseek-cost",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "DeepSeek Harness plugin that shows the estimated DeepSeek token charge for each answer in the completed-turn action row.",
   "license": "MIT",

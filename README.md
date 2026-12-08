@@ -20,7 +20,7 @@ DeepSeek Harness plugin that shows the estimated DeepSeek token charge for each 
 ```
 
 - 悬停显示：模型、高峰/空闲价位、缓存读取 / 未缓存输入 / 缓存写入 / 输出四个 token 桶。
-- 金额低于 `¥0.0001` 时显示 `<¥0.0001`；无法定价时整块隐藏，不猜测。
+- 金额四舍五入到分（两位小数），不足一分的显示为 `≈¥0.00`；无法定价时整块隐藏，不猜测。
 - 与宿主的浅色/深色主题一致，只使用 `--dsw-alias-*` 主题变量。
 
 ## 安装
