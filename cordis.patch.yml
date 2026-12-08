@@ -1,0 +1,3 @@
+- insert:
+    - id: deepseek-cost
+      name: 'dsh-deepseek-cost'

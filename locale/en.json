@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Answer cost",
+    "description": "Shows this turn's estimated DeepSeek token charge as a labeled field at the end of the turn's action row. Peak and off-peak rates are applied; hover for the token buckets. Token charges only, not per-call search or parsing fees."
+  }
+}
