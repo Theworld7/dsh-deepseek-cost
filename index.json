@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "title": {
+    "en": "DeepSeek answer cost",
+    "zh": "回答折算金额"
+  },
+  "description": {
+    "en": "Community index for the dsh-deepseek-cost plugin: the estimated DeepSeek token charge of each answer.",
+    "zh": "dsh-deepseek-cost 插件索引：每轮回答的 DeepSeek token 折算金额。"
+  },
+  "metadata": {},
+  "plugins": [
+    {
+      "name": "dsh-deepseek-cost",
+      "title": {
+        "en": "Answer cost",
+        "zh": "回答折算金额"
+      },
+      "description": {
+        "en": "Shows the estimated DeepSeek token charge for each answer at the end of the completed-turn action row, with peak and off-peak rates and token details on hover.",
+        "zh": "在每轮回答的操作行末尾显示本轮 token 的 DeepSeek 折算金额，区分高峰与空闲价，悬停查看 token 分项。"
+      },
+      "icon": "icon.svg",
+      "author": "Theworld7",
+      "homepage": "https://github.com/Theworld7/dsh-deepseek-cost#readme",
+      "repository": {
+        "url": "https://github.com/Theworld7/dsh-deepseek-cost"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "cost",
+          "pricing",
+          "tokens"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796715737,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Theworld7/dsh-deepseek-cost",
+            "commit": "0f3313026aa18188889e70fcb7d4dc4fe99328e0"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}
